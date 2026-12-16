@@ -57,10 +57,6 @@ The mod syncs shortly after you join SkyBlock and then every 5 minutes. Members 
 
 Nothing is sent until you create or join a co-op. After that, the mod sends your Minecraft name and UUID and the contents of your storages to the sync server. The server stores only a hash of the co-op code.
 
-### The sync server
-
-The default server is small and meant for the author's own co-op, so it only accepts a few co-ops. To run your own on Cloudflare's free plan, see [backend/README.md](backend/README.md), then enter its address under "Co-op sync server" in `/sharedstorage config`. All members need the same address.
-
 ## Building
 
 You need JDK 25.

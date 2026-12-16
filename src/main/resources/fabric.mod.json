@@ -4,7 +4,7 @@
   "version": "${version}",
   "name": "SharedStorage",
   "description": "Search every Hypixel SkyBlock storage at once: ender chest, backpacks, island chests, sacks and more. Based on SkyOcean's item search.",
-  "authors": ["jan"],
+  "authors": ["qpcic"],
   "contributors": ["meowdding (original SkyOcean code)"],
   "license": "MIT",
   "environment": "client",

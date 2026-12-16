@@ -1,0 +1,13 @@
+# Upstream reference clone (https://github.com/meowdding/SkyOcean), has its own git history
+/SkyOcean/
+
+.gradle/
+.kotlin/
+.idea/
+build/
+run/
+*.iml
+
+/backend/node_modules/
+/backend/.wrangler/
+SkyOcean/ 

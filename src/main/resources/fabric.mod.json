@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "sharedstorage",
+  "version": "${version}",
+  "name": "SharedStorage",
+  "description": "Search every Hypixel SkyBlock storage at once: ender chest, backpacks, island chests, sacks and more. Based on SkyOcean's item search.",
+  "authors": ["jan"],
+  "contributors": ["meowdding (original SkyOcean code)"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      {
+        "value": "sharedstorage.SharedStorage",
+        "adapter": "kotlin"
+      }
+    ]
+  },
+  "mixins": ["sharedstorage.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${minecraft_range}",
+    "fabric-api": ">=${fabric_api}",
+    "fabric-language-kotlin": ">=${fabric_lang_kotlin}",
+    "resourcefullib": ">=${rlib}",
+    "resourcefulconfig": ">=${rconfig}",
+    "resourcefulconfigkt": ">=${rconfigkt}",
+    "olympus": ">=${olympus}",
+    "skyblock-api": ">=${sbapi}",
+    "meowdding-lib": ">=${mlib}"
+  },
+  "breaks": {
+    "chests41": "*"
+  }
+}

@@ -1,0 +1,22 @@
+# Versions shared by every Minecraft version. Per-version ones live in <mc version>.versions.toml.
+[versions]
+kotlin = "2.4.0"
+fabric-loom = "1.19-SNAPSHOT"
+fabric-loader = "0.20.1"
+fabric-language-kotlin = "1.14.4+kotlin.2.5.0"
+skyblockapi = "4.3.4"
+meowdding-lib = "4.3.10"
+rconfigkt = "4.0.0-beta.1"
+hypixel-modapi = "1.0.2+build.1+mc26.1"
+
+[libraries]
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+fabric-language-kotlin = { module = "net.fabricmc:fabric-language-kotlin", version.ref = "fabric-language-kotlin" }
+skyblockapi = { module = "tech.thatgravyboat:skyblock-api", version.ref = "skyblockapi" }
+meowdding-lib = { module = "me.owdding.meowdding-lib:meowdding-lib", version.ref = "meowdding-lib" }
+rconfigkt = { module = "com.teamresourceful.resourcefulconfigkt:resourcefulconfigkt-26.1-rc-1", version.ref = "rconfigkt" }
+hypixel-modapi = { module = "maven.modrinth:hypixel-mod-api", version.ref = "hypixel-modapi" }
+
+[plugins]
+kotlin = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+fabric-loom = { id = "net.fabricmc.fabric-loom", version.ref = "fabric-loom" }

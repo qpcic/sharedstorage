@@ -1,0 +1,18 @@
+{
+  "name": "chests41-sync",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "chests41",
+      "database_id": "9487ba45-7403-40a5-81e7-db5e4930ce2d",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "vars": {
+    "MAX_MEMBERS": "3",
+    // Stops strangers who find the address from filling the database.
+    "MAX_COOPS": "5"
+  }
+}

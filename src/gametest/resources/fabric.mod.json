@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "sharedstorage-test",
+  "version": "1.0.0",
+  "name": "SharedStorage tests",
+  "environment": "client",
+  "entrypoints": {
+    "fabric-client-gametest": [
+      { "value": "sharedstorage.test.SearchScreenTest", "adapter": "kotlin" }
+    ]
+  }
+}

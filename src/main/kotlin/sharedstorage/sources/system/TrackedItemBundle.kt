@@ -10,6 +10,7 @@ import sharedstorage.sources.EquipmentItemContext
 import sharedstorage.sources.InventoryItemContext
 import sharedstorage.sources.ItemSources
 import sharedstorage.sources.OnPlayerItemContext
+import sharedstorage.sources.PetItemContext
 import sharedstorage.sources.RiftEnderchestPageContext
 import sharedstorage.sources.RiftInventoryContext
 import sharedstorage.sources.RiftItemContext
@@ -71,6 +72,7 @@ class TrackedItemBundle(trackedItem: TrackedItem) : TrackedItem {
             is RiftItemContext if other is RiftItemContext -> {}
             is InventoryItemContext if other is InventoryItemContext -> {}
             is EquipmentItemContext if other is EquipmentItemContext -> {}
+            is PetItemContext if other is PetItemContext -> {}
             !is BundledItemContext -> {
                 this.context = BundledItemContext().apply {
                     this@TrackedItemBundle.items.forEach(::add)

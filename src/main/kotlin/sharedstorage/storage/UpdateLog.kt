@@ -69,6 +69,7 @@ object UpdateKeys {
     const val HUNTAXE = "huntaxe"
     const val HUNTING_TOOLKIT = "hunting_toolkit"
     const val FARMING_TOOLKIT = "farming_toolkit"
+    const val PETS = "pets"
     const val CHEST_PREFIX = "chest:"
 
     /** All sacks together, as they are shared with the co-op. */
@@ -110,8 +111,16 @@ object UpdateKeys {
     private val armorWardrobeTitle = Regex("\\((\\d+)/\\d+\\) Armor Sets")
     private val equipmentWardrobeTitle = Regex("\\((\\d+)/\\d+\\) Equipment Sets")
     private val museumTitle = Regex("Museum ➜ (.+)")
+    // Searching in the menu changes the title, so this only matches the full list.
+    private val petsTitle = Regex("(?:\\((\\d+)/(\\d+)\\) )?Pets(?: \\((\\d+)/(\\d+)\\))?")
     private val equipmentTitle = Regex("Your Equipment and Stats|Stats & Equipment")
     private val accessoryBagTitle = Regex("Accessory Bag(?: \\(\\d+/\\d+\\))?")
+
+    /** The page and the number of pages if this is the title of the Pets menu. */
+    fun petPage(title: String): Pair<Int, Int>? {
+        val numbers = petsTitle.matchEntire(title)?.groupValues?.drop(1)?.mapNotNull { it.toIntOrNull() } ?: return null
+        return Pair(numbers.getOrElse(0) { 1 }, numbers.getOrElse(1) { 1 })
+    }
 
     /** The storage shown by the menu with this title, or null if the menu is not a storage. */
     fun fromTitle(title: String, inRift: Boolean): String? {
@@ -126,6 +135,7 @@ object UpdateKeys {
         return when {
             equipmentTitle.matches(title) -> if (inRift) RIFT_EQUIPMENT else EQUIPMENT
             accessoryBagTitle.matches(title) -> ACCESSORY_BAG
+            petPage(title) != null -> PETS
             title == "The Forge" -> FORGE
             title == "Personal Vault" -> VAULT
             title == "Sack of Sacks" -> SACK_OF_SACKS

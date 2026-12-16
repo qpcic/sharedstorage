@@ -4,6 +4,7 @@ import sharedstorage.sources.ChestItemSource
 import sharedstorage.sources.ItemSource
 import sharedstorage.sources.ItemSources
 import sharedstorage.sources.MuseumItemSource
+import sharedstorage.sources.PetItemSource
 import sharedstorage.sources.RiftItemSource
 import sharedstorage.sources.SacksItemSource
 import sharedstorage.sources.StorageItemSource
@@ -22,6 +23,7 @@ enum class SearchCategory(val icon: ItemStack, val source: List<ItemSource> = em
     SACK(Items.BUNDLE, SacksItemSource),
     ISLAND(Items.CHEST, ChestItemSource),
     MUSEUM(Items.GOLD_BLOCK, MuseumItemSource),
+    PETS(Items.BONE, PetItemSource),
     RIFT(createSkull(RIFT_SKULL), RiftItemSource),
     ;
 

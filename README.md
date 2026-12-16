@@ -6,7 +6,7 @@ Search every item across your whole Hypixel SkyBlock co-op, from ender chests an
 
 ## Features
 
-- **One search for everything:** inventory, ender chest, backpacks, sacks, island chests, wardrobe, accessory bag, museum, vault, forge and Rift storage.
+- **One search for everything:** inventory, ender chest, backpacks, sacks, island chests, wardrobe, accessory bag, museum, pets, vault, forge and Rift storage.
 - **Co-op sharing:** up to three members see each other's storages. Each member has a tab, and the tooltip says who has an item and where.
 - **Shared island chests:** everyone sees the newest version of each chest, no matter who opened it last.
 - **Last updated:** the tooltip shows when a storage was last seen, and by whom.
@@ -15,10 +15,10 @@ Search every item across your whole Hypixel SkyBlock co-op, from ender chests an
 
 ## Installing
 
-You need Minecraft 26.3 with:
+You need Minecraft 26.2 or 26.3, the SharedStorage jar for that version, and:
 
 - [Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or newer
-- [Fabric API](https://modrinth.com/mod/fabric-api) 0.160.4 or newer
+- [Fabric API](https://modrinth.com/mod/fabric-api) 0.155.2 (for 26.2) or 0.160.4 (for 26.3) or newer
 - [Fabric Language Kotlin](https://modrinth.com/mod/fabric-language-kotlin) 1.14.4 or newer
 
 Put these and the SharedStorage jar in your `mods` folder. If you still have the old 41chests jar, delete it. Your settings and storages are copied over.
@@ -65,7 +65,7 @@ You need JDK 25.
 ./gradlew build
 ```
 
-On Windows, use `.\gradlew build`. The jar is written to `versions/26.3/build/libs`; use the one without `-sources` in its name.
+On Windows, use `.\gradlew build`. This builds every supported version. The jars are written to `versions/<minecraft version>/build/libs`; use the one without `-sources` in its name.
 
 The project uses [Stonecutter](https://stonecutter.kikugie.dev/), so more Minecraft versions can be added in `settings.gradle.kts` with a matching version file in `gradle/`.
 

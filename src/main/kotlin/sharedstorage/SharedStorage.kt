@@ -10,6 +10,7 @@ import sharedstorage.storage.ChestTracker
 import sharedstorage.storage.FarmingItemStorage
 import sharedstorage.storage.GalateaItemStorage
 import sharedstorage.storage.InventoryStorage
+import sharedstorage.storage.PetStorage
 import sharedstorage.storage.UpdateLog
 import sharedstorage.utils.invalidateLevelBoundValues
 import com.mojang.serialization.Codec
@@ -45,6 +46,7 @@ object SharedStorage : MeowddingMod("sharedstorage") {
                 InventoryStorage,
                 FarmingItemStorage,
                 GalateaItemStorage,
+                PetStorage,
                 UpdateLog,
                 CoopCommands,
             ),

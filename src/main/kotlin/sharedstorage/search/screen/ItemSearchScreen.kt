@@ -282,7 +282,10 @@ object ItemSearchScreen : SearchScreenBase() {
             if (RemoteItems.members.isNotEmpty()) spacer(height = 4)
             RemoteItems.members.forEach { widget(tab(it.head(), it.name, it.uuid, SearchCategory.ALL)) }
         }.apply {
-            setPosition(body.x - 20, body.y + 26)
+            applyLayout()
+            // Move the tabs up if they would not fit in a small window.
+            val y = (body.y + 26).coerceAtMost(this@ItemSearchScreen.height - this.height).coerceAtLeast(0)
+            setPosition(body.x - 20, y)
             applyLayout()
         }
         addItems()

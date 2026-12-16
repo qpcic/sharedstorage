@@ -26,14 +26,12 @@ import net.minecraft.core.BlockPos
 import net.minecraft.world.item.Item
 import net.minecraft.world.item.ItemStack
 import net.minecraft.world.item.Items
-import tech.thatgravyboat.skyblockapi.api.SkyBlockAPI
-import tech.thatgravyboat.skyblockapi.api.events.profile.ProfileChangeEvent
 import tech.thatgravyboat.skyblockapi.api.location.LocationAPI
 import tech.thatgravyboat.skyblockapi.api.profile.profile.ProfileAPI
 import tech.thatgravyboat.skyblockapi.api.remote.api.SkyBlockId
 
 /**
- * Plays one member through the real mod and two made-up members through the client.
+ * Runs after [PetTest], which loads the test profile. Plays one member through the real mod and two made-up members through the client.
  * Needs the sync server from `backend/` and its address in the SHAREDSTORAGE_SYNC_SERVER environment variable.
  */
 @Suppress("UnstableApiUsage")
@@ -49,9 +47,6 @@ class CoopTest(private val context: ClientGameTestContext, private val server: S
     private val bobsChest = BlockPos(-9, 70, 9)
 
     fun run() {
-        onClient { ProfileChangeEvent("Test").post(SkyBlockAPI.eventBus) }
-        // The data of the new profile is loaded in the background.
-        context.waitTicks(20)
         onClient {
             check(CoopStorage.state != null) { "No profile loaded" }
             Config.syncServer = server
@@ -76,14 +71,14 @@ class CoopTest(private val context: ClientGameTestContext, private val server: S
             checkAutomaticSync(code)
             checkScreen()
             checkLimits(code)
-        } finally {
             alice.leave(code)
             bob.leave(code)
+            sync()
+            onClient { check(RemoteItems.getAll(null).isEmpty()) { "Members who left should be gone" } }
+        } finally {
+            // Leaving twice is fine, and the server deletes the co-op once everyone has left.
+            listOf(alice, bob, fromClient { CoopSync.client() }).forEach { client -> runCatching { client.leave(code) } }
         }
-        sync()
-        onClient { check(RemoteItems.getAll(null).isEmpty()) { "Members who left should be gone" } }
-        val client = fromClient { CoopSync.client() }
-        client.leave(code)
         onClient { CoopStorage.replace(CoopState()) }
     }
 

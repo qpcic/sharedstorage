@@ -77,6 +77,7 @@ class PetTest(private val context: ClientGameTestContext, private val world: Tes
         context.waitTicks(5)
         context.takeScreenshot("pets")
         context.setScreen { null }
+        context.runOnClient<RuntimeException> { ItemSearchScreen.category = SearchCategory.ALL }
     }
 
     private fun expect(vararg names: String) = context.runOnClient<RuntimeException> {

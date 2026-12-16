@@ -14,7 +14,7 @@ plugins {
 }
 
 // To support another Minecraft version, add it here and create gradle/<version with _>.versions.toml.
-val versions = listOf("26.3")
+val versions = listOf("26.3", "26.2")
 
 stonecutter {
     create(rootProject) {

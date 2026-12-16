@@ -27,6 +27,10 @@ object ItemMatcher {
         if (!isSame(first, second, DataComponents.CUSTOM_NAME)) {
             return false
         }
+        // Pets of the same level can still hold different items.
+        if (first.getData(DataTypes.PET_DATA)?.heldItem != second.getData(DataTypes.PET_DATA)?.heldItem) {
+            return false
+        }
         return isSame(first, second, DataTypes.MODIFIER)
     }
 

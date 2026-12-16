@@ -9,6 +9,7 @@ import sharedstorage.sources.HuntaxeItemSource
 import sharedstorage.sources.HuntingToolkitItemSource
 import sharedstorage.sources.InventoryItemSource
 import sharedstorage.sources.MuseumItemSource
+import sharedstorage.sources.PetItemSource
 import sharedstorage.sources.RiftItemSource
 import sharedstorage.sources.SackOfSacksItemSource
 import sharedstorage.sources.StorageItemSource
@@ -42,6 +43,7 @@ object LocalContainers {
         SackOfSacksItemSource,
         HuntingToolkitItemSource,
         FarmingToolkitSource,
+        PetItemSource,
     )
 
     fun collect(state: CoopState): List<LocalContainer> = personal(state) + listOfNotNull(sacks()) + chests(state)

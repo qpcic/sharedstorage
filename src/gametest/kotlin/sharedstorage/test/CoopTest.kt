@@ -104,6 +104,7 @@ class CoopTest(private val context: ClientGameTestContext, private val server: S
             val inventory = ContainerContents.decode(mine.getValue("inventory").data!!)!!.items.map { it.item.create() }
             check(inventory.any { it.item == Items.DIAMOND_SWORD }) { "No sword in $inventory" }
             check(inventory.filter { it.item == Items.COBBLESTONE }.sumOf { it.count } == 128)
+            check(ContainerContents.decode(mine.getValue(UpdateKeys.PETS).data!!)!!.items.size == 2) { "Alice should see the pets from PetTest" }
             val chest = ContainerContents.decode(mine.getValue(UpdateKeys.chest(sharedChest)).data!!)!!
             check(chest.otherHalf == sharedChestHalf && chest.items.single().item.create().count == 10)
         }

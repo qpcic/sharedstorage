@@ -72,6 +72,8 @@ object SearchScreenTest : FabricClientGameTest {
             context.takeScreenshot("config")
             context.setScreen { null }
 
+            PetTest(context, world).run()
+
             val server = System.getenv("SHAREDSTORAGE_SYNC_SERVER")
             if (server != null) CoopTest(context, server).run() else println("Skipped the co-op test, SHAREDSTORAGE_SYNC_SERVER is not set")
         }
@@ -87,6 +89,7 @@ object SearchScreenTest : FabricClientGameTest {
             "(1/3) Equipment Sets" to EquipmentWardrobeContext(9).updateKey,
             "Museum ➜ Special Items" to MuseumItemContext(MuseumCategory.SPECIAL_ITEMS).updateKey,
             "Accessory Bag (1/2)" to UpdateKeys.ACCESSORY_BAG,
+            "(2/3) Pets" to UpdateKeys.PETS,
             "Auction House" to null,
         ).forEach { (title, expected) ->
             val actual = UpdateKeys.fromTitle(title, inRift = false)
